@@ -1,0 +1,328 @@
+/* Variáveis de Cores - Tema Dark Polêmica */
+:root {
+    --cor-fundo: #121826;
+    --cor-card: #1c1c1c;
+    --cor-destaque: #ff003c; /* Vermelho Neon */
+    --cor-texto: #ffffff;
+    --cor-vini-jr: #ffd700; /* Dourado para o Vini Jr */
+    --fonte-titulo: 'ssf4', sans-serif; /* Aquela que você já tem */
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'ssf4', Courier, monospace;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Fundo solido */
+body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: -1;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    margin: 24px 0 10px;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+}
+
+.cabecalho .titulo {
+    font-size: 44px;
+    text-transform: uppercase;
+    color: var(--cor-texto);
+    -webkit-text-stroke: 1px var(--cor-destaque);
+    text-shadow: 0 0 15px var(--cor-destaque);
+}
+
+/* Container Principal */
+.selecao-de-personagens {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 35px;
+    width: 100%;
+    max-width: 1320px;
+    margin-top: 20px;
+    padding: 10px 20px 30px;
+}
+
+.painel-selecao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.controles-selecao {
+    display: flex;
+    gap: 10px;
+}
+
+.acoes-selecao {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.input-filtro {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 2px solid #515151;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    outline: none;
+}
+
+.input-filtro:focus {
+    border-color: #00e1ff;
+}
+
+.btn-acao {
+    padding: 9px 10px;
+    border: 2px solid #515151;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #f2f2f2;
+    text-transform: uppercase;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-acao:hover {
+    border-color: #ff003c;
+}
+
+.btn-limpar-centro {
+    grid-column: 1 / -1;
+    width: 60%;
+    justify-self: center;
+}
+
+.btn-seletor {
+    padding: 10px 14px;
+    border: 2px solid #515151;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #f2f2f2;
+    text-transform: uppercase;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-seletor.ativo {
+    border-color: #00e1ff;
+    box-shadow: 0 0 12px rgba(0, 225, 255, 0.8);
+}
+
+/* Personagem Grande (Destaque) */
+.personagem-grande {
+    width: 360px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.personagem-grande img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: drop-shadow(0 0 20px rgba(255, 0, 60, 0.3));
+    transition: all 0.3s ease;
+}
+
+.personagem-grande.vazio img {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.personagem-grande.vazio {
+    border: 2px dashed rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.personagem-grande .nome {
+    background: linear-gradient(90deg, transparent, var(--cor-destaque), transparent);
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    padding: 5px 0;
+}
+
+.personagem-grande .nome h2 {
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Lista de Personagens (Grid) */
+.lista-de-personagens {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas */
+    gap: 14px;
+    list-style: none;
+}
+
+.personagem {
+    width: 132px;
+    min-height: 162px;
+    border: 3px solid #5a5a5a;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    position: relative;
+    background: rgba(0, 0, 0, 0.62);
+    display: flex;
+    flex-direction: column;
+}
+
+.personagem img {
+    width: 100%;
+    height: 122px;
+    object-fit: cover;
+    filter: grayscale(45%) brightness(0.9); /* Ficam mais escuros quando não selecionados */
+}
+
+.nome-icon {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: #f5f5f5;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+/* Efeito ao passar o mouse e Selecionado */
+.personagem:hover, .personagem.selecionado {
+    transform: scale(1.07);
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 15px var(--cor-destaque);
+    z-index: 2;
+}
+
+.personagem:hover img, .personagem.selecionado img {
+    filter: grayscale(0%); /* Ganham cor ao selecionar */
+}
+
+.personagem.selecionado-jogador-1 {
+    border-color: #00e1ff;
+    box-shadow: 0 0 16px #00e1ff;
+}
+
+.personagem.selecionado-jogador-2 {
+    border-color: #ff9f00;
+    box-shadow: 0 0 16px #ff9f00;
+}
+
+.btn-lutar {
+    width: 220px;
+    padding: 12px 16px;
+    border: 2px solid #434343;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #2a2a2a, #3d3d3d);
+    color: #d6d6d6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 15px;
+    cursor: not-allowed;
+    transition: 0.2s ease;
+}
+
+.btn-lutar:enabled {
+    border-color: #ff003c;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #7f001e, #ff003c, #7f001e);
+    box-shadow: 0 0 16px rgba(255, 0, 60, 0.7);
+}
+
+.status-luta {
+    min-height: 18px;
+    font-size: 12px;
+    color: #d4d4d4;
+}
+
+/* Destaque especial para o Vini Jr */
+#vini-jr.selecionado {
+    border-color: var(--cor-vini-jr);
+    box-shadow: 0 0 20px var(--cor-vini-jr);
+}
+
+/* Animação suave para a troca de imagem */
+#personagem-jogador-1 {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivo para Celular */
+@media (max-width: 768px) {
+    .selecao-de-personagens {
+        flex-direction: column;
+        align-items: center;
+    }
+    .personagem-grande {
+        height: 260px;
+        width: 92%;
+    }
+    .personagem {
+        width: 84px;
+        min-height: 116px;
+    }
+    .personagem img {
+        height: 84px;
+    }
+    .nome-icon {
+        min-height: 30px;
+        font-size: 10px;
+    }
+    .controles-selecao {
+        flex-direction: column;
+        width: 100%;
+    }
+    .acoes-selecao {
+        grid-template-columns: 1fr;
+    }
+    .btn-seletor,
+    .btn-lutar,
+    .btn-acao {
+        width: 100%;
+    }
+    .btn-limpar-centro {
+        width: 100%;
+    }
+}
